@@ -1,0 +1,241 @@
+/* Journal index */
+.journal-page .section-header {
+  margin-bottom: 40px;
+}
+
+.journal-empty {
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.journal-year {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.journal-year + .journal-year {
+  margin-top: 40px;
+}
+
+.journal-year-label {
+  padding-top: 26px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.journal-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto 20px;
+  align-items: baseline;
+  gap: 20px;
+  padding: 24px 8px;
+  border-bottom: 1px solid var(--line);
+  transition:
+    background-color 0.3s ease,
+    padding 0.35s var(--ease);
+}
+
+.journal-list li:last-child .journal-item {
+  border-bottom: 0;
+}
+
+.journal-item:hover {
+  background: var(--faint);
+  padding-left: 16px;
+}
+
+.journal-date {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.journal-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.journal-title {
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.journal-item:hover .journal-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.journal-summary {
+  color: var(--fg-soft);
+  font-size: 1rem;
+}
+
+.journal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.journal-read {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.journal-arrow {
+  color: var(--muted);
+  transition:
+    transform 0.3s var(--ease),
+    color 0.3s ease;
+}
+
+.journal-item:hover .journal-arrow {
+  color: var(--accent);
+  transform: translate(3px, -3px);
+}
+
+/* Journal post */
+.journal-post {
+  max-width: 760px;
+}
+
+.journal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.journal-back:hover {
+  color: var(--accent-text);
+}
+
+.journal-post-header {
+  padding-bottom: 32px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.journal-post-title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.prose {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--fg-soft);
+}
+
+.prose > * + * {
+  margin-top: 1.2em;
+}
+
+.prose h2 {
+  margin-top: 2em;
+  font-size: 1.75rem;
+  color: var(--fg);
+}
+
+.prose ul {
+  padding-left: 1.2em;
+  list-style: none;
+}
+
+.prose li {
+  position: relative;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li::before {
+  content: "—";
+  position: absolute;
+  left: -1.2em;
+  color: var(--muted);
+}
+
+.prose pre {
+  position: relative;
+  padding: 36px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--fg);
+}
+
+.prose pre[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prose blockquote {
+  padding-left: 20px;
+  border-left: 2px solid var(--accent);
+  font-style: italic;
+  color: var(--fg);
+}
+
+@media (max-width: 760px) {
+  .journal-year {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .journal-year-label {
+    padding-top: 20px;
+  }
+
+  .journal-item {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    gap: 8px 16px;
+    padding: 20px 0;
+  }
+
+  .journal-item:hover {
+    padding-left: 8px;
+  }
+
+  .journal-date {
+    grid-column: 1 / -1;
+  }
+
+  .journal-read {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .journal-arrow {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}

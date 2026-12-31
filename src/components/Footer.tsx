@@ -1,42 +1,37 @@
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
+import { contactLinks, profile } from "../data/profile";
+import ContactIcon from "./ContactIcon";
 
-  const socialLinks = [
-    { label: "GitHub", icon: "code", href: "#" },
-    { label: "LinkedIn", icon: "person", href: "#" },
-    { label: "Twitter", icon: "alternate_email", href: "#" },
-    { label: "Email", icon: "mail", href: "#contact" },
-  ];
+const socials = contactLinks.filter(
+  (link) => link.kind === "github" || link.kind === "linkedin" || link.kind === "email",
+);
+
+export default function Footer() {
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="footer">
-      <div className="footer-inner">
-        {/* Brand */}
-        <span className="footer-brand">
-          Raditya<span className="footer-brand-accent">.</span>
-        </span>
-
-        {/* Copyright */}
-        <p className="footer-copyright">
-          © {currentYear} Raditya. All rights reserved.
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <p className="footer-brand">
+          raditya<span className="nav-brand-dot">.</span>
         </p>
-
-        {/* Social links */}
-        <div className="footer-socials">
-          {socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="footer-social-link"
-              aria-label={link.label}
-              title={link.label}
-            >
-              <span className="material-symbols-outlined" style={{ fontSize: 18 }}>
-                {link.icon}
-              </span>
-            </a>
+        <p className="footer-copy">
+          © {year} {profile.name}
+        </p>
+        <ul className="footer-socials">
+          {socials.map((link) => (
+            <li key={link.kind}>
+              <a
+                href={link.href}
+                className="footer-social"
+                aria-label={link.label}
+                title={link.label}
+                {...(link.kind === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+              >
+                <ContactIcon kind={link.kind} />
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </footer>
   );

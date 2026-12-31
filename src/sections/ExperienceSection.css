@@ -1,0 +1,487 @@
+/* ==========================================================================
+   Tree of Life — vertical trunk with branches for each experience.
+   Inspired by the timeline tree in Loki: a glowing trunk, sap flowing
+   along it, and limbs that grow out as each branch scrolls into view.
+   ========================================================================== */
+.tree-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-bottom: 40px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tree-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-node {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+}
+
+.legend-node--work {
+  background: var(--accent);
+}
+
+.legend-span {
+  margin-left: auto;
+}
+
+.tree {
+  --trunk-x: 50%;
+  --limb-w: 72px;
+  --node-top: 70px;
+  position: relative;
+}
+
+/* Crown & roots */
+.tree-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tree-crown,
+.tree-roots {
+  width: min(420px, 100%);
+  height: auto;
+  overflow: visible;
+}
+
+.tree-lines path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  filter: drop-shadow(0 0 3px var(--accent-glow));
+  animation: tree-draw 2.4s var(--ease) 0.2s forwards;
+}
+
+.tree-roots .tree-lines path {
+  stroke: var(--accent-line);
+  filter: none;
+}
+
+.tree-leaves circle {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  opacity: 0;
+  animation:
+    leaf-in 0.6s ease 1.6s forwards,
+    leaf-pulse 3.2s ease-in-out 2.4s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tree-leaves circle:nth-child(odd) {
+  animation-delay: 1.8s, 3.4s;
+}
+
+.tree-seed {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+@keyframes tree-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes leaf-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes leaf-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.5);
+    fill: var(--accent);
+  }
+}
+
+.tree-cap-label {
+  margin: 14px 0 28px;
+  padding: 6px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-soft);
+}
+
+.tree-cap--bottom {
+  margin-top: 0;
+}
+
+.tree-origin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.tree-origin-period {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tree-origin-title {
+  font-size: 1.4rem;
+}
+
+.tree-origin-org {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--fg-soft);
+}
+
+/* Trunk */
+.tree-trunk {
+  position: relative;
+  padding: 8px 0 32px;
+}
+
+.tree-trunk::before,
+.tree-trunk::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--trunk-x);
+  width: 2px;
+  transform: translateX(-50%);
+}
+
+.tree-trunk::before {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* The "sap" flowing upward from the roots toward the present. */
+.tree-trunk::after {
+  width: 4px;
+  background: linear-gradient(to top, transparent 0%, transparent 40%, var(--accent-sap) 50%, transparent 60%, transparent 100%);
+  background-size: 100% 300%;
+  filter: blur(1px);
+  opacity: 0.9;
+  animation: sap 6s linear infinite;
+}
+
+@keyframes sap {
+  from {
+    background-position: 0 0%;
+  }
+  to {
+    background-position: 0 100%;
+  }
+}
+
+.tree-year {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.tree-year span {
+  padding: 4px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+/* Branch rows */
+.branch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 16px 0;
+}
+
+.branch-card {
+  position: relative;
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    border-color 0.3s ease,
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    background-color 0.35s ease;
+}
+
+.branch-card:hover {
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.branch--right .branch-card {
+  grid-column: 2;
+  margin-left: var(--limb-w);
+}
+
+.branch--left .branch-card {
+  grid-column: 1;
+  margin-right: var(--limb-w);
+}
+
+.branch-node {
+  position: absolute;
+  z-index: 2;
+  top: var(--node-top);
+  left: var(--trunk-x);
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 5px var(--bg),
+    0 0 14px var(--accent-glow);
+}
+
+.branch-node--organization {
+  background: var(--bg);
+}
+
+.branch-limb {
+  position: absolute;
+  top: calc(var(--node-top) - 24px);
+  left: var(--trunk-x);
+  width: var(--limb-w);
+  height: 24px;
+  overflow: visible;
+}
+
+.branch--left .branch-limb {
+  transform: translateX(-100%) scaleX(-1);
+}
+
+.branch-limb path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s var(--ease) 0.15s;
+}
+
+.branch.is-visible .branch-limb path {
+  stroke-dashoffset: 0;
+}
+
+/* Card contents */
+.branch-header {
+  margin-bottom: 18px;
+}
+
+.branch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.branch-type {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.branch-role {
+  font-size: 1.55rem;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.branch-org {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-style: italic;
+  color: var(--fg-soft);
+  font-size: 1.02rem;
+}
+
+.branch-org .icon {
+  font-style: normal;
+  font-size: 1.1em;
+  color: var(--muted);
+}
+
+/* Twigs — each contribution is a small offshoot of the branch. */
+.branch-twigs {
+  position: relative;
+  margin-bottom: 20px;
+  padding-left: 26px;
+  border-left: 1px solid var(--accent-line);
+}
+
+.branch-twigs li {
+  position: relative;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--fg-soft);
+}
+
+.branch-twigs li + li {
+  margin-top: 10px;
+}
+
+.branch-twigs li::before {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  left: -26px;
+  width: 12px;
+  height: 1px;
+  background: var(--accent-line);
+}
+
+.branch-twigs li::after {
+  content: "";
+  position: absolute;
+  top: calc(0.8em - 2px);
+  left: -15px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ==========================================================================
+   Mobile — trunk moves to the left edge, every branch grows to the right.
+   ========================================================================== */
+@media (max-width: 899px) {
+  .tree {
+    --trunk-x: 15px;
+    --limb-w: 41px;
+    --node-top: 58px;
+  }
+
+  .tree-cap {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .tree-crown,
+  .tree-roots {
+    width: 110px;
+    margin-left: calc(15px - 55px);
+  }
+
+  .tree-cap-label {
+    margin-left: 0;
+  }
+
+  .tree-origin {
+    align-items: flex-start;
+    padding-left: 48px;
+  }
+
+  .tree-year {
+    justify-content: flex-start;
+  }
+
+  .tree-year span {
+    margin-left: -7px;
+  }
+
+  .branch {
+    grid-template-columns: 1fr;
+  }
+
+  .branch--right .branch-card,
+  .branch--left .branch-card {
+    grid-column: 1;
+    margin: 0 0 0 56px;
+  }
+
+  .branch--left .branch-limb {
+    transform: none;
+  }
+
+  .branch-card {
+    padding: 22px 20px;
+  }
+
+  .legend-span {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .branch--right .branch-card,
+  .branch--left .branch-card {
+    margin-left: 44px;
+  }
+
+  .tree {
+    --limb-w: 29px;
+  }
+
+  .branch-role {
+    font-size: 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-lines path {
+    stroke-dashoffset: 0;
+  }
+
+  .tree-leaves circle {
+    opacity: 1;
+  }
+
+  .tree-trunk::after {
+    display: none;
+  }
+
+  .branch-limb path {
+    stroke-dashoffset: 0;
+  }
+}

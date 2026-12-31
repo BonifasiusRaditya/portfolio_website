@@ -1,31 +1,50 @@
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import Navbar from "./components/Navbar";
-import HeroSection from "./pages/HeroSection";
-import ExperienceSection from "./pages/ExperienceSection";
-import AchievementsSection from "./pages/AchievementsSection";
-import ProjectsSection from "./pages/ProjectsSection";
-import ContactSection from "./pages/ContactSection";
 import Footer from "./components/Footer";
-import "./index.css";
+import HomePage from "./pages/HomePage";
+import NotFoundPage from "./pages/NotFoundPage";
+import { usePath } from "./lib/router";
+import { isOnePagePath } from "./lib/sections";
+
+const JournalPostPage = lazy(() => import("./pages/JournalPostPage"));
+
+function renderRoute(path: string): ReactNode {
+  if (isOnePagePath(path)) return <HomePage path={path} />;
+  const post = /^\/journal\/([\w-]+)$/.exec(path);
+  if (post) return <JournalPostPage slug={post[1]} />;
+  return <NotFoundPage />;
+}
 
 export default function App() {
-  return (
-    <div className="portfolio-app">
-      {/* Global Ambient Glows: fixed background elements that stay smooth across all sections */}
-      <div className="ambient-canvas" aria-hidden="true">
-        <div className="ambient-sphere ambient-sphere-1" />
-        <div className="ambient-sphere ambient-sphere-2" />
-        <div className="ambient-sphere ambient-sphere-3" />
-      </div>
+  const path = usePath();
+  const onePage = isOnePagePath(path);
 
+  // The one-page layout scrolls to its own sections; other routes start at the top.
+  useEffect(() => {
+    if (!onePage) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [path, onePage]);
+
+  return (
+    <>
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <main>
-        <HeroSection />
-        <ExperienceSection />
-        <AchievementsSection />
-        <ProjectsSection />
-        <ContactSection />
+      <main id="main" tabIndex={-1}>
+        <Suspense fallback={<div className="page-loading" role="status" aria-label="Loading page" />}>
+          <div key={onePage ? "/" : path} className="page-transition">
+            {renderRoute(path)}
+          </div>
+        </Suspense>
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

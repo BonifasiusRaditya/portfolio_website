@@ -1,0 +1,222 @@
+/* Filter tabs */
+.projects-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--fg);
+}
+
+.filter-btn.active {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.filter-count {
+  min-width: 22px;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* Skills panel */
+.projects-skills-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-bottom: 40px;
+  padding: 18px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.skills-panel-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent-text);
+}
+
+.skills-panel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skills-panel-chip {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg-soft);
+}
+
+/* Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.4s var(--ease),
+    background-color 0.35s ease,
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+}
+
+.project-card:hover {
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow);
+}
+
+.project-image-wrapper,
+.project-header-graphic {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  transition:
+    filter 0.5s ease,
+    transform 0.6s var(--ease);
+}
+
+.project-card:hover .project-image {
+  filter: grayscale(0);
+  transform: scale(1.03);
+}
+
+.project-header-graphic {
+  display: grid;
+  place-items: center;
+  background-color: var(--bg-soft);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+}
+
+.project-icon-badge {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 30px;
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.3s ease;
+}
+
+.project-card:hover .project-icon-badge {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.project-category-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--fg);
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  padding: 22px 22px 26px;
+}
+
+.project-title {
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.project-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-bullet-item {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--fg-soft);
+}
+
+.project-bullet-item::before {
+  content: "";
+  position: absolute;
+  top: 0.75em;
+  left: 2px;
+  width: 6px;
+  height: 1px;
+  background: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .filter-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

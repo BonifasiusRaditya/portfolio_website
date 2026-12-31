@@ -1,0 +1,135 @@
+.skill-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 48px;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.skill-group {
+  padding: 32px 28px 36px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+  transition:
+    background-color 0.3s ease,
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+}
+
+.skill-group:hover {
+  background: var(--faint);
+}
+
+.skill-group-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.skill-group-index {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.skill-group-icon {
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.skill-group-title {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.skill-group-desc {
+  color: var(--fg-soft);
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.skill-set + .skill-set {
+  margin-top: 20px;
+}
+
+.skill-set-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.skill-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.skill-row:last-child {
+  border-bottom: 0;
+}
+
+.skill-name {
+  font-size: 1.02rem;
+}
+
+.skill-name::before {
+  content: "→";
+  display: inline-block;
+  margin-right: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  transition: transform 0.3s var(--ease), color 0.3s ease;
+}
+
+.skill-row:hover .skill-name::before {
+  color: var(--accent-text);
+  transform: translateX(3px);
+}
+
+.skill-note {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+}
+
+@media (max-width: 860px) {
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .skill-group {
+    padding: 28px 20px;
+  }
+
+  .skill-jump {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding: 0 20px 6px;
+    scrollbar-width: none;
+  }
+
+  .skill-jump .chip {
+    flex-shrink: 0;
+  }
+}
