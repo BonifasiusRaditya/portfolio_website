@@ -95,7 +95,7 @@ a.contact-item:hover .contact-arrow {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--muted);
+  color: var(--accent-text);
 }
 
 .form-row {

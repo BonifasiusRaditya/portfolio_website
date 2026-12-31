@@ -41,14 +41,16 @@ export default function HeroSection() {
 
           <figure className="hero-portrait">
             <div className="portrait-frame">
-              <img
-                src={profilePhoto}
-                alt={`Portrait of ${profile.name}`}
-                width={720}
-                height={877}
-                fetchPriority="high"
-                decoding="async"
-              />
+              <span className="tone">
+                <img
+                  src={profilePhoto}
+                  alt={`Portrait of ${profile.name}`}
+                  width={720}
+                  height={877}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </span>
             </div>
             <figcaption>
               <span>fig. 01</span>

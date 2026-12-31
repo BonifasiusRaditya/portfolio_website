@@ -91,7 +91,9 @@ export default function ProjectsSection() {
           <li key={project.title} className="project-card reveal" ref={reveal}>
             {project.image ? (
               <div className="project-image-wrapper">
-                <img src={project.image} alt={project.title} className="project-image" loading="lazy" decoding="async" />
+                <span className="tone">
+                  <img src={project.image} alt={project.title} className="project-image" loading="lazy" decoding="async" />
+                </span>
                 <span className="project-category-badge">
                   {project.category === "hardware" ? "Hardware & IoT" : "Software"}
                 </span>

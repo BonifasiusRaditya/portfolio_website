@@ -66,6 +66,7 @@
   --nav-h: 68px;
   --radius: 2px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --theme-transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
 }
 
@@ -136,6 +137,7 @@ h4 {
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: -0.015em;
+  color: var(--accent-text);
 }
 
 h1 em,
@@ -215,6 +217,37 @@ h3 em {
   width: 1em;
   height: 1em;
   flex-shrink: 0;
+}
+
+/* Grayscale image that fades to colour. A grey layer in "saturation" blend
+   mode desaturates the image; only its opacity is animated, which runs on the
+   compositor (no per-frame filter repaint), so the colour change stays smooth.
+   Parents reveal colour by setting the layer's opacity, e.g.
+   `.card:hover .tone::after { opacity: 0; }` */
+.tone {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tone > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #808080;
+  mix-blend-mode: saturation;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 0.8s var(--ease-smooth);
 }
 
 /* ==========================================================================
@@ -307,7 +340,7 @@ main:focus {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--muted);
+  color: var(--accent-text);
   margin-bottom: 20px;
 }
 
